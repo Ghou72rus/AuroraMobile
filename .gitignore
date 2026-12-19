@@ -6,3 +6,6 @@
 # rust
 app/rust/target/
 app/rust/Cargo.lock
+
+# viewing copy of the release APK
+/AuroraBrowser-*.apk
