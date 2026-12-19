@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Aurora</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" data-theme="aurora">
+
+  <!-- ===== top bar ===== -->
+  <header id="bar">
+    <button id="tabsBtn" class="iconbtn" aria-label="Tabs">
+      <span id="tabCount">1</span>
+    </button>
+
+    <div id="omni" class="omni">
+      <span id="omniIcon" class="omni-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>
+      </span>
+      <input id="url" type="text" inputmode="url" autocomplete="off" autocorrect="off"
+             autocapitalize="off" spellcheck="false" placeholder="Search or type a URL">
+      <button id="clearBtn" class="chip" aria-label="Clear">✕</button>
+    </div>
+
+    <button id="menuBtn" class="iconbtn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <!-- page load progress (lives at the very bottom edge of the bar) -->
+  <div id="progress"><i></i></div>
+
+  <!-- ===== suggestion dropdown (shown while the omnibox is focused) ===== -->
+  <ul id="suggest"></ul>
+
+  <!-- ===== dim backdrop for overlays ===== -->
+  <div id="backdrop"></div>
+
+  <!-- ===== quick menu sheet ===== -->
+  <nav id="sheet" class="sheet">
+    <div class="sheet-grip"></div>
+    <div class="sheet-grid">
+      <button class="tile" data-act="newtab"><span class="tile-ic">＋</span>New tab</button>
+      <button class="tile inc" data-act="incognito"><span class="tile-ic">🕶</span>Incognito</button>
+      <button class="tile" data-act="history"><span class="tile-ic">🕘</span>History</button>
+      <button class="tile" data-act="desktop"><span class="tile-ic">🖥</span><span id="desktopLabel">Desktop</span></button>
+      <button class="tile" data-act="reload"><span class="tile-ic">⟳</span>Reload</button>
+      <button class="tile" data-act="home"><span class="tile-ic">🏠</span>Home</button>
+      <button class="tile" data-act="settings"><span class="tile-ic">⚙️</span>Settings</button>
+      <button class="tile" data-act="share"><span class="tile-ic">🔗</span>Copy link</button>
+    </div>
+  </nav>
+
+  <!-- ===== fullscreen panel: tabs / history / settings ===== -->
+  <section id="panel" class="panel">
+    <header class="panel-head">
+      <button id="panelBack" class="iconbtn" aria-label="Back">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+      </button>
+      <h2 id="panelTitle">Tabs</h2>
+      <div class="panel-actions">
+        <button id="panelAction" class="chip hidden">Clear</button>
+      </div>
+    </header>
+
+    <!-- tab switcher -->
+    <div id="viewTabs" class="panel-body">
+      <div id="tabGrid" class="tab-grid"></div>
+      <div class="tab-footer">
+        <button class="pill-btn primary" data-act="newtab">＋ New tab</button>
+        <button class="pill-btn inc" data-act="incognito">🕶 Incognito tab</button>
+      </div>
+    </div>
+
+    <!-- history -->
+    <div id="viewHistory" class="panel-body hidden">
+      <ul id="historyList" class="history"></ul>
+      <div id="historyEmpty" class="empty hidden">
+        <div class="empty-ic">🕮</div>
+        <p>No history yet</p>
+      </div>
+    </div>
+
+    <!-- settings -->
+    <div id="viewSettings" class="panel-body hidden">
+      <div class="set-group">
+        <h3>Theme</h3>
+        <div id="themeGrid" class="theme-grid">
+          <button class="swatch" data-theme="aurora"><i></i><span>Aurora</span></button>
+          <button class="swatch" data-theme="light"><i></i><span>Light</span></button>
+          <button class="swatch" data-theme="oled"><i></i><span>OLED</span></button>
+          <button class="swatch" data-theme="sunset"><i></i><span>Sunset</span></button>
+          <button class="swatch" data-theme="forest"><i></i><span>Forest</span></button>
+          <button class="swatch" data-theme="cyber"><i></i><span>Cyber</span></button>
+        </div>
+      </div>
+
+      <div class="set-group">
+        <h3>Search engine</h3>
+        <div id="engineSeg" class="segmented">
+          <button data-engine="google">Google</button>
+          <button data-engine="duckduckgo">DuckDuckGo</button>
+          <button data-engine="bing">Bing</button>
+          <button data-engine="startpage">Startpage</button>
+        </div>
+      </div>
+
+      <div class="set-group">
+        <h3>Homepage</h3>
+        <div class="row-input">
+          <input id="homeInput" type="text" placeholder="URL or leave empty for new tab page">
+          <button id="homeSave" class="pill-btn primary">Save</button>
+        </div>
+      </div>
+
+      <div class="set-group">
+        <h3>Browsing</h3>
+        <label class="switch-row"><span>Desktop mode</span>
+          <input id="desktopToggle" type="checkbox"><i class="switch"></i></label>
+        <label class="switch-row"><span>Open new tabs in incognito</span>
+          <input id="incToggle" type="checkbox"><i class="switch"></i></label>
+        <button class="row-btn danger" data-act="clearcookies">Clear cookies &amp; cache</button>
+        <button class="row-btn danger" data-act="clearhistory">Clear history</button>
+      </div>
+
+      <div class="set-group about">
+        <div class="logo-mini">A</div>
+        <p><strong>Aurora Browser</strong> v1.0.0</p>
+        <p class="muted">Crafted in Rust 🦀 · zero trackers</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

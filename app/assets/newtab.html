@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>New tab</title>
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<div id="nt" data-theme="aurora">
+
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div class="brand-txt">
+        <strong>Aurora</strong>
+        <span>private · fast · rusted</span>
+      </div>
+    </div>
+    <div id="incPill" class="inc-pill hidden">🕶 incognito</div>
+  </header>
+
+  <main class="main">
+    <div class="clock">
+      <div id="time" class="time">--:--</div>
+      <div id="date" class="date">loading…</div>
+    </div>
+
+    <form id="searchForm" class="search" autocomplete="off">
+      <svg class="s-ic" viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <input id="q" type="text" inputmode="url" placeholder="Search the web" spellcheck="false">
+      <button type="submit" class="go">Go</button>
+    </form>
+
+    <div class="sites">
+      <a class="site" data-url="https://en.wikipedia.org"><i class="s1">W</i><span>Wikipedia</span></a>
+      <a class="site" data-url="https://www.youtube.com"><i class="s2">▶</i><span>YouTube</span></a>
+      <a class="site" data-url="https://www.reddit.com"><i class="s3">R</i><span>Reddit</span></a>
+      <a class="site" data-url="https://github.com"><i class="s4">G</i><span>GitHub</span></a>
+      <a class="site" data-url="https://x.com"><i class="s5">𝕏</i><span>X</span></a>
+      <a class="site" data-url="https://chatgpt.com"><i class="s6">✦</i><span>ChatGPT</span></a>
+      <a class="site" data-url="https://news.ycombinator.com"><i class="s7">Y</i><span>Hacker News</span></a>
+      <a class="site" data-url="https://weather.com"><i class="s8">☀</i><span>Weather</span></a>
+    </div>
+  </main>
+
+  <footer class="foot">Made with <span class="heart">Rust 🦀</span> — no trackers, no telemetry</footer>
+</div>
+<script src="newtab.js"></script>
+</body>
+</html>

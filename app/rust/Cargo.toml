@@ -1,0 +1,17 @@
+[package]
+name = "aurora"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "aurora"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

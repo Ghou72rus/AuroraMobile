@@ -1,0 +1,8 @@
+# big vendored toolchain & build outputs
+/toolchain/
+/build/
+*.tgz
+
+# rust
+app/rust/target/
+app/rust/Cargo.lock
